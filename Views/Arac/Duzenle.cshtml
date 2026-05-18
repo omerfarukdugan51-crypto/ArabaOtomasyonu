@@ -1,0 +1,31 @@
+@model ArabaOtomasyonu.Models.Arac
+
+<h2>✏️ Araç Düzenle</h2>
+
+<form method="post">
+
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <label>Marka</label>
+    <br>
+    <input type="text" name="Marka" value="@Model.Marka" />
+    <br><br>
+
+    <label>Model</label>
+    <br>
+    <input type="text" name="Model" value="@Model.Model" />
+    <br><br>
+
+    <label>Fiyat</label>
+    <br>
+    <input type="number" name="Fiyat" value="@Model.Fiyat" />
+    <br><br>
+
+    <label>Gün Sayısı</label>
+    <br>
+    <input type="number" name="GunSayisi" value="@Model.GunSayisi" />
+    <br><br>
+
+    <button type="submit">Güncelle</button>
+
+</form>

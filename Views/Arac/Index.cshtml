@@ -1,0 +1,80 @@
+@model List<ArabaOtomasyonu.Models.Arac>
+
+<h1>🚗 Araç Kiralama Sistemi</h1>
+
+<a href="/Arac/Ekle">➕ Araç Ekle</a> |
+<a href="/Arac/Kiralananlar">📋 Kiralananlar</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Marka</th>
+        <th>Model</th>
+        <th>Fiyat</th>
+        <th>Gün</th>
+        <th>Toplam</th>
+        <th>Durum</th>
+        <th>İşlem</th>
+    </tr>
+
+@foreach (var arac in Model)
+{
+    <tr>
+
+        <td>@arac.Marka</td>
+
+        <td>@arac.Model</td>
+
+        <td>@arac.Fiyat TL</td>
+
+        <td>@arac.GunSayisi</td>
+
+        <td>
+            @(arac.Fiyat * arac.GunSayisi) TL
+        </td>
+
+        <td>
+
+            @if (arac.KiralandiMi)
+            {
+                <span style="color:red;">Kiralandı</span>
+            }
+            else
+            {
+                <span style="color:green;">Boş</span>
+            }
+
+        </td>
+
+        <td>
+
+            @if (!arac.KiralandiMi)
+            {
+                <a href="/Arac/Kirala/@arac.Id">Kirala</a>
+            }
+            else
+            {
+                <a href="/Arac/IadeEt/@arac.Id">İade Et</a>
+            }
+
+            |
+
+            <a href="/Arac/Sil/@arac.Id"
+               onclick="return confirm('Silmek istediğine emin misin?')">
+               Sil
+            </a>
+
+            |
+
+            <a href="/Arac/Duzenle/@arac.Id">
+                Düzenle
+            </a>
+
+        </td>
+
+    </tr>
+}
+
+</table>
